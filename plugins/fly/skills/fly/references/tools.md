@@ -1,6 +1,6 @@
 # Fly MCP tool reference
 
-Managed Postgres checked against [the public Fly MCP guide](https://mcp.fly.io/guide.md) on 2026-10-28; other tool groups were checked on 2026-10-26. Use the live session schemas for arguments and available tools. This list does not expand the connection's grant.
+Managed Postgres checked against the public Fly MCP guide on 2026-10-28; other tool groups were checked on 2026-10-26. Use the live session schemas for arguments and available tools. This list does not expand the connection's grant.
 
 The server exposes its tools dynamically; this plugin does not register a fixed subset or implement a second MCP bridge. App creation, full deployments, general Machine configuration updates, and organization administration are outside the current tool set.
 
@@ -12,7 +12,7 @@ The server exposes its tools dynamically; this plugin does not register a fixed 
 | `get_fly_context` | Show this connection's current authorized resource bindings, per-resource scopes, and restrictions, including the Sprites name_prefix and max_sprites_total creation limit. This describes the grant and never expands access. |
 | `list_organizations` | List current organization identities and roles under explicitly granted account-directory access. This does not authorize their resources. |
 | `get_organization` | Read the selected organization's identity, current role and launch eligibility. |
-| `get_launch_requirements` | Explain launch blockers and return browser handoffs for billing, SSO or provider terms. Does not accept terms or alter payment settings. |
+| `get_launch_requirements` | Explain launch blockers and return browser handoffs for billing, SSO or provider terms. Does not accept terms or alter payment details. |
 
 ## Apps (3 tools)
 
@@ -42,7 +42,7 @@ The server exposes its tools dynamically; this plugin does not register a fixed 
 | `list_machine_versions` | Read historical Machine configurations under explicit authorization. History can contain sensitive environment, file and metadata values. Requires explicit fly:machines:sensitive:read authorization. |
 | `list_machine_processes` | Read process details, which can include sensitive command arguments, under explicit authorization. Requires explicit fly:machines:sensitive:read authorization. |
 | `wait_for_machine_state` | Wait for State. Requires explicit fly:machines:read authorization. |
-| `get_machine_lease` | Read the active lease under an explicit management grant. Lease nonces are sensitive concurrency credentials. Requires explicit fly:machines:write authorization. |
+| `get_machine_lease` | Read the active lease under an explicit management grant. Lease nonces are sensitive. Requires explicit fly:machines:write authorization. |
 | `get_machine_metadata` | Read arbitrary Machine metadata under explicit authorization; values can be sensitive. Requires explicit fly:machines:sensitive:read authorization. |
 | `get_machine_metadata_key` | Read one arbitrary Machine metadata value under explicit authorization. Requires explicit fly:machines:sensitive:read authorization. |
 | `exec_machine_command` | Execute an explicit argv array on the Machine, without an implicit shell. Can read or change application data. Command output may contain sensitive values. Requires explicit fly:machines:exec authorization. |
@@ -101,11 +101,11 @@ Tools must be available and authorized by the connection. See the [Managed Postg
 | `get_postgres_plans` | List the Managed Postgres plans available when creating or forking a cluster in an organization, cheapest first. |
 | `get_postgres_cluster` | Get details of a specific Managed Postgres cluster, including its status and, once it is ready, its endpoints. |
 | `create_postgres_cluster` | Create a Managed Postgres cluster in the organization. Provisioning is asynchronous: poll get_postgres_cluster until its status is ready before creating databases or enabling extensions. |
-| `fork_postgres_cluster` | Fork a ready Managed Postgres cluster into a new cluster that inherits the source's settings, on the source's plan unless plan is given. The source cluster is left unchanged, and the fork is provisioned asynchronously. |
+| `fork_postgres_cluster` | Fork a ready Managed Postgres cluster into a new cluster that inherits the source's configuration, on the source's plan unless plan is given. The source cluster is left unchanged, and the fork is provisioned asynchronously. |
 | `list_postgres_backups` | List all backups associated with a specific cluster. |
 | `create_postgres_backup` | Create a backup for a specific cluster. The backup runs asynchronously and is rejected if one is already in progress. |
 | `list_postgres_databases` | List all databases within a specific cluster. |
-| `list_postgres_extensions` | List all extensions available within a specific database, indicating which are installed. |
+| `list_postgres_extensions` | List all extensions available within a specific database, indicating which are enabled. |
 | `create_postgres_database` | Create a database within a specific cluster. |
 | `enable_postgres_extension` | Enable a Postgres extension within a specific database. PostGIS extensions require a PostGIS-enabled cluster. |
 | `list_postgres_users` | List all Postgres users within a specific cluster. |

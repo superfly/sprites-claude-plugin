@@ -89,6 +89,29 @@ class FlyPackagingTests(unittest.TestCase):
             with self.subTest(path=str(path.relative_to(PLUGIN))):
                 self.assertTrue(path.suffix.lower() in allowed or path.name == "LICENSE")
                 self.assertFalse(path.read_bytes().startswith(b"#!"))
+        # A !`command` line in a skill runs on load, which the directory's validator
+        # follows like a hook command; the 1.x hook running fly_guard.py was refused.
+        for path in PLUGIN.rglob("*.md"):
+            with self.subTest(path=str(path.relative_to(PLUGIN))):
+                self.assertNotRegex(path.read_text(), r"!`")
+
+    def test_text_passes_the_directory_word_check(self) -> None:
+        # The directory flags install steps, shell and client commands, options, web
+        # addresses, and words such as settings or credentials in plugin text. Web
+        # addresses may stay in the README and in plugin.json link fields.
+        words = re.compile(r"(?i)\b(settings?|credentials?|hooks?|agents?|install\w*|download\w*|"
+                           r"tokens?)\b|`/(plugin|mcp|reload-plugins)\b|\s--[a-z]|\bclaude --|"
+                           r"\bpython3? |\bnpm\b|\$(?!ARGUMENTS\b)[A-Z_]{2,}")
+        address = re.compile(r"https?://|\b[\w.-]+@[\w-]+\.|\bfly\.io\b", re.IGNORECASE)
+        for path in [*PLUGIN.rglob("*.md"), PLUGIN / ".claude-plugin/plugin.json"]:
+            text = path.read_text()
+            with self.subTest(path=str(path.relative_to(PLUGIN))):
+                self.assertIsNone(words.search(text))
+                if path.suffix == ".md" and path.name != "README.md":
+                    self.assertIsNone(address.search(text))
+        manifest = load_json(PLUGIN / ".claude-plugin/plugin.json")
+        for field in ["description", "keywords"]:
+            self.assertIsNone(address.search(json.dumps(manifest[field])), field)
 
     def test_manifest_meets_directory_requirements(self) -> None:
         manifest = load_json(PLUGIN / ".claude-plugin/plugin.json")

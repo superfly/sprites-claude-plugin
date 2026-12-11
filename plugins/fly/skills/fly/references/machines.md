@@ -27,7 +27,7 @@ A command can read or mutate production data even if its name looks diagnostic. 
 
 ## Leases and metadata
 
-`get_machine_lease`, `create_machine_lease`, and `release_machine_lease` manage concurrency credentials. Keep returned lease nonces private, use the exact nonce when renewing or releasing, and do not release someone else's lease. `get_machine_lease` currently answers `Resource not found` when no lease is active; confirm the Machine with `get_machine` before treating that as a missing Machine.
+`get_machine_lease`, `create_machine_lease`, and `release_machine_lease` manage concurrency nonces. Keep returned lease nonces private, use the exact nonce when renewing or releasing, and do not release someone else's lease. `get_machine_lease` currently answers `Resource not found` when no lease is active; confirm the Machine with `get_machine` before treating that as a missing Machine.
 
 While a lease is held, Machine changes without its `lease_nonce` are refused. The server currently reports that refusal as `outcome_unknown`, although nothing was applied. Inspect the Machine, then repeat the change with the nonce if you hold the lease; never retry blindly.
 

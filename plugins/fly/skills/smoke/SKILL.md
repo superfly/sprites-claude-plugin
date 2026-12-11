@@ -1,8 +1,8 @@
 ---
 name: smoke
-description: Check authorized Fly MCP read paths; optionally test a disposable Sprite's file and exec operations when explicitly invoked with --create-sprite.
+description: Check authorized Fly MCP read paths; optionally test a disposable Sprite's file and exec operations when explicitly invoked with create-sprite.
 disable-model-invocation: true
-argument-hint: "[--create-sprite] [--keep]"
+argument-hint: "[create-sprite] [keep]"
 ---
 
 # Fly smoke test
@@ -19,12 +19,12 @@ Keep every call on the Fly plugin connection. Read [authentication](../fly/refer
 
 ## Explicit disposable Sprite check
 
-Only perform these steps if `$ARGUMENTS` includes the exact flag `--create-sprite`. This flag requests Sprite creation, file write/read, and a harmless exec; it does not authorize deletion, Fly app/Machine/volume changes, or Managed Postgres changes.
+Only perform these steps if `$ARGUMENTS` includes the exact word `create-sprite`. This word requests Sprite creation, file write/read, and a harmless exec; it does not authorize deletion, Fly app/Machine/volume changes, or Managed Postgres changes.
 
 1. Verify the grant permits Sprite creation, file write/read, and exec. Read its prefix and creation cap with `get_fly_context`. If unavailable, stop the write check and report the missing permission.
 2. Create a uniquely named disposable Sprite under the permitted prefix. Record the returned name and ID immediately. After an uncertain response, inspect before retrying creation.
 3. Call `file_write` for `/tmp/fly-smoke.txt` with `workingDir: "/"`, `content: "fly-smoke-ok\n"`, and `encoding: "utf8"`. Include the created Sprite's name and ID. Read it back with `file_read`, supplying required fields from the live schema, and compare the contents.
 4. Call `exec` with `cmd: ["uname", "-a"]` and record a short output line, plus the exit status if the result includes one (Sprite `exec` currently returns output only; say so rather than reporting a status).
-5. If `--keep` is present, keep the Sprite. Otherwise ask before destruction unless the user already explicitly requested cleanup. On any failure, report the resource that was created and whether it remains. Never delete a pre-existing Sprite or use deletion to make space under a cap.
+5. If `$ARGUMENTS` also includes the word `keep`, keep the Sprite. Otherwise ask before destruction unless the user already explicitly requested cleanup. On any failure, report the resource that was created and whether it remains. Never delete a pre-existing Sprite or use deletion to make space under a cap.
 
-Report authorization, each read/write/exec result, the exact created Sprite identity, and cleanup as kept, destroyed, or awaiting approval. A test that could not exercise a tool is skipped or failed, never passed. Do not install packages, start services, change network policy, or use a local shell/CLI as a fallback.
+Report authorization, each read/write/exec result, the exact created Sprite identity, and cleanup as kept, destroyed, or awaiting approval. A test that could not exercise a tool is skipped or failed, never passed. Do not add packages, start services, change network policy, or use a local shell/CLI as a fallback.

@@ -119,8 +119,12 @@ python3 scripts/check_repository.py
 python3 -m unittest discover -s tests -v
 claude plugin validate ./plugins/sprites --strict
 claude plugin validate ./plugins/sprites --profile directory
+claude plugin validate ./plugins/fly --strict
+claude plugin validate ./plugins/fly --profile directory
 claude plugin validate . --strict
 ```
+
+To load the Fly plugin from a checkout, run `claude --plugin-dir ./plugins/fly` from the repository root.
 
 ## Repository layout
 

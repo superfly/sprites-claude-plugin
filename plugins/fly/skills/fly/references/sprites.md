@@ -4,7 +4,7 @@ Sprites are persistent remote Linux environments, separate from the local worksp
 
 ## Select or create
 
-Call `get_fly_context` and inspect the Sprites binding and restrictions. Use `list_sprites`, `search_sprite_mentions`, or `open_sprite_inspector` for discovery. Follow continuation tokens when more results are available; a partial page is not the full inventory. Use `get_sprite_info` for metadata without waking the Sprite.
+Call `get_fly_context` and inspect the Sprites binding and restrictions. Use `list_sprites`, `search_sprite_mentions`, or `open_sprite_inspector` for discovery. Follow pagination cursors when more results are available; a partial page is not the full inventory. Use `get_sprite_info` for metadata without waking the Sprite.
 
 When a mention or an earlier lookup gives a `sprite_id`, pass it alongside the name on Sprite-scoped tools so a deleted and recreated environment is rejected. Do not substitute another Sprite after a stale identity error; look it up again. Runtime reads, logs, and file operations may wake a Sprite, so request them deliberately.
 
@@ -25,13 +25,13 @@ Use the dedicated file tools rather than shell quoting tricks:
 
 If `exec` or a file tool fails with "is not assigned to compute" while `get_sprite_info` shows the Sprite running, the server cannot yet route runtime calls to that Sprite's platform. Retrying will not help: report the Sprite name and ID rather than recreating or destroying it.
 
-For repositories, cloning is usually simpler than transferring many individual files. Use an authorized private-code access method; never invent credentials. Create or verify a checkpoint before package upgrades, migrations, bulk changes, or overwriting important data.
+For repositories, cloning is usually simpler than transferring many individual files. Use an authorized private-code access method; never invent access secrets. Create or verify a checkpoint before package upgrades, migrations, bulk changes, or overwriting important data.
 
 ## Services and logs
 
 Use `service_list` and `service_get` before changing existing work. `service_create` creates or updates a service definition; use `service_start` and `service_stop` for lifecycle, and `service_logs` for bounded inspection. Prefer services over a forever-running `exec`.
 
-Setting `http_port` exposes the service through the Sprite URL, so confirm it with the user first. Without it, the proxy may still route to port 8080: omitting `http_port` is not proof that a service is unreachable. Check existing routing and URL authentication. Never expose arbitrary files, environment dumps, credentials, admin/debug endpoints, or raw logs.
+An `http_port` exposes the service through the Sprite URL, so confirm it with the user first. Without it, the proxy may still route to port 8080: omitting `http_port` is not proof that a service is unreachable. Check existing routing and URL authentication. Never expose arbitrary files, environment dumps, secrets, admin/debug endpoints, or raw logs.
 
 ## Checkpoints and policy
 

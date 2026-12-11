@@ -9,6 +9,26 @@ This marketplace ships two independent plugins (`fly` and `sprites`). Installing
 Fly does not rename, replace, or migrate Sprites; each keeps its own OAuth
 connection and commands.
 
+## [Fly 2.0.2] - 2026-12-11
+
+Resubmission for directory review, whose text check flags install steps, shell
+and client commands, web addresses, and words such as settings, credentials,
+and hooks anywhere in the plugin folder. Manifest version `2.0.2`.
+
+### Changed
+
+- The smoke skill's arguments are the words `create-sprite` and `keep`, without
+  leading dashes
+- Skills and references describe Claude Code's plugin manager and MCP server
+  list instead of naming its slash commands, and no longer contain web
+  addresses
+- The plugin README no longer has install, development, or validation
+  commands; the repository README has them
+
+### Removed
+
+- `$schema`, `author.email`, and the `fly.io` keyword from `plugin.json`
+
 ## [Fly 2.0.1] - 2026-11-16
 
 Resubmission for directory review, which accepts only Markdown, text, JSON,

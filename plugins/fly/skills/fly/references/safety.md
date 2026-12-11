@@ -13,11 +13,11 @@ Before each call below, tell the user the exact target and effect, then wait for
 | Operation | Tools | Confirm |
 | --- | --- | --- |
 | Delete an app | `delete_app` | The exact app and organization, after inspecting it. Deletion is permanent and can disrupt or delete its resources. |
-| Delete a Machine | `delete_machine` | The app, Machine, and `force` setting. The root filesystem is destroyed; attached volumes are separate resources. |
+| Delete a Machine | `delete_machine` | The app, Machine, and `force` value. The root filesystem is destroyed; attached volumes are separate resources. |
 | Delete a volume | `delete_volume` | The app, volume, its attachments, and any completed snapshot. The data is destroyed permanently. |
 | Create or grow billable resources | `create_machine`, `create_volume`, `extend_volume` | App, region, configuration, and capacity. Volume growth cannot be undone. |
-| Change Machine runtime or routing | `start_machine`, `stop_machine`, `restart_machine`, `suspend_machine`, `signal_machine`, `cordon_machine`, `uncordon_machine`, `set_machine_memory_limit`, `reclaim_machine_memory` | The app, Machine, and intended effect. Stopping a Machine can trigger its `auto_destroy` setting. |
-| Change configuration | `update_machine_metadata`, `set_machine_metadata_key`, `delete_machine_metadata_key`, `update_volume` | The target and the change. Read current state first and preserve unrelated settings. |
+| Change Machine runtime or routing | `start_machine`, `stop_machine`, `restart_machine`, `suspend_machine`, `signal_machine`, `cordon_machine`, `uncordon_machine`, `set_machine_memory_limit`, `reclaim_machine_memory` | The app, Machine, and intended effect. Stopping a Machine can trigger its `auto_destroy` option. |
+| Change configuration | `update_machine_metadata`, `set_machine_metadata_key`, `delete_machine_metadata_key`, `update_volume` | The target and the change. Read current state first and preserve unrelated values. |
 | Machine leases | `create_machine_lease`, `release_machine_lease` | The app and Machine. Never release another operator's lease. |
 | App secrets | `set_app_secret`, `update_app_secrets`, `delete_app_secret` | The app and secret names, never values. A `null` entry in a bulk update deletes that secret. |
 | Machine exec | `exec_machine_command` | The app, Machine, and argv. Sprite checkpoints do not protect Machine or volume data. |
@@ -30,7 +30,7 @@ Before each call below, tell the user the exact target and effect, then wait for
 | Delete, move, or copy Sprite files | `file_delete`, `file_rename`, `file_copy` | The Sprite, paths, `recursive` and `asRoot` flags, and whether a destination is overwritten. Checkpoint important data first. |
 | Interrupt Sprite work | `exec_kill`, `service_stop` | The Sprite and the specific session or service. |
 | Expose a Sprite service | `service_create` with `http_port` set | The Sprite, the port, and that the service serves nothing sensitive at the Sprite URL. |
-| Risky Sprite commands | `exec` running package installs or upgrades, migrations, `rm -rf`, or bulk SQL deletes | That a recent checkpoint exists, or create one first. |
+| Risky Sprite commands | `exec` adding or upgrading packages, running migrations, `rm -rf`, or bulk SQL deletes | That a recent checkpoint exists, or create one first. |
 
 A tool missing from this table whose name says it creates, changes, deletes, starts, stops, or restores something, such as one the server adds later, also needs confirmation of its target and effect from the live schema. Reads and the remaining writes (`create_sprite`, `checkpoint_create`, `file_write`, `service_start`, `create_volume_snapshot`, and `service_create` without `http_port`) follow Claude Code's normal permission policy.
 

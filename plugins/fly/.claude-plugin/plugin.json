@@ -1,12 +1,10 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "fly",
   "displayName": "Fly.io",
-  "version": "2.0.1",
-  "description": "Manage Fly.io apps, Machines, volumes, secrets, Managed Postgres, and Sprites through the hosted Fly MCP server.",
+  "version": "2.0.2",
+  "description": "Manage Fly apps, Machines, volumes, secrets, Managed Postgres, and Sprites through the hosted Fly MCP server.",
   "author": {
     "name": "Fly.io",
-    "email": "support@fly.io",
     "url": "https://fly.io"
   },
   "homepage": "https://mcp.fly.io",
@@ -16,7 +14,6 @@
   "license": "MIT",
   "keywords": [
     "fly",
-    "fly.io",
     "fly-io",
     "machines",
     "volumes",

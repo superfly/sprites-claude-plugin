@@ -1,7 +1,7 @@
 {
   "name": "fly",
   "displayName": "Fly.io",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Manage Fly apps, Machines, volumes, secrets, Managed Postgres, and Sprites through the hosted Fly MCP server.",
   "author": {
     "name": "Fly.io",
@@ -10,7 +10,6 @@
   "homepage": "https://mcp.fly.io",
   "privacyPolicyUrl": "https://fly.io/legal/privacy-policy/",
   "termsOfServiceUrl": "https://fly.io/legal/terms-of-service/",
-  "repository": "https://github.com/superfly/sprites-claude-plugin",
   "license": "MIT",
   "keywords": [
     "fly",

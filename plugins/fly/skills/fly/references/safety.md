@@ -4,7 +4,7 @@ Fly resources may serve production traffic and incur charges. Sprites retain fil
 
 ## Before a change
 
-Identify the authorized organization, app, and resource from `get_fly_context` and current discovery. Explain the requested effect, disruption, permanence, or billing change. Honor explicit user intent, grant restrictions, and client confirmation prompts. Never silently select a similarly named resource from another connection.
+Identify the authorized organization, app, and resource from `get_fly_context` and current discovery. Explain the requested effect, disruption, permanence, or billing change. Honor explicit user intent, grant restrictions, and Claude Code's tool approvals. Never silently select a similarly named resource from another connection.
 
 ## Confirm before these calls
 
@@ -30,11 +30,11 @@ Before each call below, tell the user the exact target and effect, then wait for
 | Delete, move, or copy Sprite files | `file_delete`, `file_rename`, `file_copy` | The Sprite, paths, `recursive` and `asRoot` flags, and whether a destination is overwritten. Checkpoint important data first. |
 | Interrupt Sprite work | `exec_kill`, `service_stop` | The Sprite and the specific session or service. |
 | Expose a Sprite service | `service_create` with `http_port` set | The Sprite, the port, and that the service serves nothing sensitive at the Sprite URL. |
-| Risky Sprite commands | `exec` adding or upgrading packages, running migrations, `rm -rf`, or bulk SQL deletes | That a recent checkpoint exists, or create one first. |
+| Risky Sprite commands | `exec` adding or upgrading packages, running migrations, recursive file deletes, or bulk database deletes | That a recent checkpoint exists, or create one first. |
 
-A tool missing from this table whose name says it creates, changes, deletes, starts, stops, or restores something, such as one the server adds later, also needs confirmation of its target and effect from the live schema. Reads and the remaining writes (`create_sprite`, `checkpoint_create`, `file_write`, `service_start`, `create_volume_snapshot`, and `service_create` without `http_port`) follow Claude Code's normal permission policy.
+A tool missing from this table whose name says it creates, changes, deletes, starts, stops, or restores something, such as one the server adds later, also needs confirmation of its target and effect from the live schema. Reads and the remaining writes (`create_sprite`, `checkpoint_create`, `file_write`, `service_start`, `create_volume_snapshot`, and `service_create` without `http_port`) follow Claude Code's normal tool approvals.
 
-These confirmations are workflow instructions, not a sandbox or an authorization boundary. Fly's server enforces the grant, and Claude Code's tool approvals still apply. Reason about the actual operation: a shell command can have the same effect as a listed tool.
+These confirmations are workflow instructions, not an enforced authorization boundary. Fly's server enforces the grant, and Claude Code's tool approvals still apply. Reason about the actual operation: a shell command can have the same effect as a listed tool.
 
 ## Recovery and concurrency
 

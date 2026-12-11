@@ -9,6 +9,22 @@ This marketplace ships two independent plugins (`fly` and `sprites`). Installing
 Fly does not rename, replace, or migrate Sprites; each keeps its own OAuth
 connection and commands.
 
+## [Fly 2.0.3] - 2026-12-11
+
+Resubmission after the directory's text check still flagged the safety
+reference and `plugin.json`. Manifest version `2.0.3`.
+
+### Changed
+
+- The safety reference describes risky Sprite work without naming a shell
+  command, and refers to Claude Code's tool approvals instead of its permission
+  policy
+
+### Removed
+
+- `repository` from `plugin.json`, the one web address outside a link field
+  the directory names
+
 ## [Fly 2.0.2] - 2026-12-11
 
 Resubmission for directory review, whose text check flags install steps, shell

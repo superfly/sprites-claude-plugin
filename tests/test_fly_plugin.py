@@ -101,7 +101,7 @@ class FlyPackagingTests(unittest.TestCase):
         # addresses may stay in the README and in plugin.json link fields.
         words = re.compile(r"(?i)\b(settings?|credentials?|hooks?|agents?|install\w*|download\w*|"
                            r"tokens?)\b|`/(plugin|mcp|reload-plugins)\b|\s--[a-z]|\bclaude --|"
-                           r"\bpython3? |\bnpm\b|\$(?!ARGUMENTS\b)[A-Z_]{2,}")
+                           r"\brm -rf\b|\bpermission policy\b|\bpython3? |\bnpm\b|\$(?!ARGUMENTS\b)[A-Z_]{2,}")
         address = re.compile(r"https?://|\b[\w.-]+@[\w-]+\.|\bfly\.io\b", re.IGNORECASE)
         for path in [*PLUGIN.rglob("*.md"), PLUGIN / ".claude-plugin/plugin.json"]:
             text = path.read_text()
@@ -110,6 +110,9 @@ class FlyPackagingTests(unittest.TestCase):
                 if path.suffix == ".md" and path.name != "README.md":
                     self.assertIsNone(address.search(text))
         manifest = load_json(PLUGIN / ".claude-plugin/plugin.json")
+        # Web addresses belong only in link fields the directory reads.
+        urls = {key for key, value in manifest.items() if isinstance(value, str) and "://" in value}
+        self.assertEqual(urls, {"homepage", "privacyPolicyUrl", "termsOfServiceUrl"})
         for field in ["description", "keywords"]:
             self.assertIsNone(address.search(json.dumps(manifest[field])), field)
 
